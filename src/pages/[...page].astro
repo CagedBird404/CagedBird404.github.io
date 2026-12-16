@@ -14,6 +14,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 			const category = post.data.category;
 			if (category === "ACM竞赛模板") return post.id === "acm-index";
 			if (category === "计算机网络") return post.id === "network-index";
+			if (category === "Linux") return post.id === "linux-index";
 			return true;
 		},
 	);
