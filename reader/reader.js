@@ -18,8 +18,12 @@ requestAnimationFrame(draw)}
 rope.classList.remove('desktop');requestAnimationFrame(draw)
 function chick(i){i=i===8?7:i<0?1:i;return '<span aria-hidden="true" class="mascot" style="--x:'+(i%4*100/3)+'%;--y:'+(i<4?5:89)+'%"></span>'}
 $('.peek').innerHTML=chick(-1);$('.fly').innerHTML=chick(8)
-const topics=[['ACM 竞赛','acm-index'],['Linux','linux-index'],['计算机网络','network-index'],['动态规划',/动态规划/],['数据结构',/数据结构/],['C++ 与 STL',/C\+\+基础|STL与/],['图论',/图论/],['数学与数论',/数学/]]
-function topic(i){return `<button class="topic" data-topic="${i}">${chick(i)}<span class="tag">${topics[i][0]} ↗</span></button>`}
+const topics=[['ACM 竞赛','acm-index'],['Linux','linux-index'],['计算机网络','network-index'],['操作系统'],['数据库'],['C++'],['人工智能'],['项目实战']]
+function topic(i){
+ const [title,id]=topics[i]
+ if(!id)return `<div class="topic pending" aria-disabled="true">${chick(i)}<span class="tag">${title} <small>暂无内容</small></span></div>`
+ return `<button class="topic" data-topic="${i}">${chick(i)}<span class="tag">${title} ↗</span></button>`
+}
 const track=$('.track'),strip=$('.strip'),N=topics.length
 let pos=0,busy=false,start=null,drag=0,block=false
 function render(){track.innerHTML=Array.from({length:5},(_,j)=>topic((pos+j+N-1)%N)).join('');track.style.transition='none';track.style.transform='translateX(calc(-100% / var(--n)))';$('.actions strong').innerText=pad(pos+1)+' / '+pad(N);$('.meter i').style.cssText='width:'+100/N+'%;transform:translateX('+pos*100+'%)';tabOrder()}
@@ -41,12 +45,11 @@ $('#back').textContent=key==='menu'?'← HOME':'← MENU'
 $('#back').onclick=()=>key==='menu'?dialog.close():panel('menu')
 if(key==='menu'){pane.innerHTML='<div class="navlist"><button data-open="topics">全部专题 <small>ALL TOPICS</small><span>↗</span></button><button data-open="search">搜索笔记 <small>SEARCH</small><span>↗</span></button><button data-open="latest">最新笔记 <small>LATEST</small><span>↓</span></button><a href="https://github.com/CagedBird404" target="_blank" rel="noopener">GitHub <small>@CagedBird404</small><span>↗</span></a></div>';return}
 if(key==='latest'){dialog.close();$('.latest').scrollIntoView();return}
-let all=key==='topics',q=typeof key==='number',base=q?posts.filter(a=>topics[key][1].test(a[4])):notes
-if(q){$('#back').innerText='← 全部专题';$('#back').onclick=()=>panel('topics')}
-pane.innerHTML='<div class="tools"><h2>'+(q?safe(topics[key][0]):type(all?'ALL TOPICS':'SEARCH',all?570:460))+'</h2><input type="search" placeholder="'+(all?'搜索专题':'搜索标题、分类或关键词')+'" aria-label="搜索"></div><div id="result"></div>'
+let all=key==='topics',base=notes
+pane.innerHTML='<div class="tools"><h2>'+(type(all?'ALL TOPICS':'SEARCH',all?570:460))+'</h2><input type="search" placeholder="'+(all?'搜索专题':'搜索标题、分类或关键词')+'" aria-label="搜索"></div><div id="result"></div>'
 let box=$('input'),res=$('#result')
 function update(){let s=box.value.trim().toLowerCase(),data=all?topics.map((a,i)=>a[0].toLowerCase().includes(s)?topic(i):'').filter(Boolean):base.filter(a=>a.join(' ').toLowerCase().includes(s));res.className=all?'grid':'';res.innerHTML=!data.length?'<p class="hint">没有找到，换个关键词试试。</p>':all?data.join(''):'<p class="hint">'+data.length+' 篇笔记</p>'+data.map(row).join('')}
-box.oninput=update;update();if(!all&&!q)box.focus()
+box.oninput=update;update();if(!all)box.focus()
 }
 const sectionName=['ACM 竞赛','Linux','计算机网络'],keys=['acm','linux','network']
 const getGroup=id=>{const cat=notes.find(a=>a[0]===id)?.[2];return cat==='Linux'?1:cat==='计算机网络'?2:0}
@@ -62,7 +65,7 @@ const post=location.pathname.split('/')[2];if(post&&pages[post]&&!/^(read\/|menu
 if(!h||['study','top','latest'].includes(h)){if(dialog.open)dialog.close();current='';document.title='Caged Bird — CagedBird404 的学习笔记';if(h==='latest')$('.latest').scrollIntoView();return}
 let [mode,id,anchor]=h.split('/')
 if(mode==='read'&&pages[id]) read(id,anchor)
-else if(['topics','search','menu','group'].includes(mode)){document.title="Caged Bird · "+(mode==="search"?"搜索":mode==="menu"?"菜单":"全部专题");panel(mode==='group' && Number(id)>=3 && topics[Number(id)]?Number(id):mode==='group'?'topics':mode);current=h;if(v?.s&&$('#pane input')){$('#pane input').value=v.s;$('#pane input').oninput()}}
+else if(['topics','search','menu','group'].includes(mode)){document.title="Caged Bird · "+(mode==="search"?"搜索":mode==="menu"?"菜单":"全部专题");panel(mode==='group'?'topics':mode);current=h;if(v?.s&&$('#pane input')){$('#pane input').value=v.s;$('#pane input').oninput()}}
 else return
 if(v)dialog.scrollTop=v.scroll
 $('#back').textContent=history.state?.own?'← 返回':'← HOME'
@@ -92,7 +95,7 @@ if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();show(a.getAttribute('href'));re
 let b=e.target.closest('button');if(!b)return
 if(b.classList.contains('copy')){let code=b.closest('.snippet').querySelector('code');try{await navigator.clipboard.writeText(code.textContent);b.textContent='已复制 ✓'}catch{let r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='按 Ctrl+C 复制'}setTimeout(()=>b.textContent='复制代码',1600);return}
 if(b.dataset.open){show('#'+b.dataset.open);return}
-if(b.dataset.topic!==undefined&&!block){let i=Number(b.dataset.topic);show(i<3?url(topics[i][1]):'#group/'+i)}
+if(b.dataset.topic!==undefined&&!block){let i=Number(b.dataset.topic);if(topics[i][1])show(url(topics[i][1]))}
 })
 window.addEventListener('popstate',routeTo)
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open){e.preventDefault();show('#search')}})

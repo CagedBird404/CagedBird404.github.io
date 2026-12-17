@@ -24,3 +24,8 @@ article{font:400 clamp(16px,1.32vw,21px)/1.9 "Microsoft YaHei",system-ui,sans-se
 article pre .line{display:inline}article pre .line span[style*="#6A737D"]{color:#b2bbbF!important}.book aside{scrollbar-width:none}.book aside::-webkit-scrollbar{display:none}article pre{font-size:clamp(14px,1.13vw,17px);font-weight:400}.titleblock .mascot{transition:transform .25s}.titleblock .mascot:hover{transform:rotate(-4deg)}.heroBird .eyes{animation:none}.heroBird .pupil{animation:blink 5s infinite;transform-origin:50% 50%;transform-box:fill-box}.heroBird svg{display:block}.sub button{letter-spacing:-.025em}.book aside a{padding-bottom:.8em}.book aside a.here{border-bottom:2px solid var(--r)}
 article h1{position:static;inset:auto;line-height:1.28;font-size:1.75em;margin:.5em 0 1em}article h4{margin:1em 0}article blockquote{margin:1.5em 0;padding:.4em 1em;border-left:3px solid var(--r)}
 
+
+.topic.pending .mascot{opacity:.54;filter:grayscale(1);transform:none}
+.topic.pending .tag,.topic.pending:hover .tag{color:#625e55;transform:none}
+.pending small{display:inline-block;vertical-align:middle;font-size:.54em;line-height:1.5;letter-spacing:0;border:1px solid #a59e90;border-radius:1em;padding:0 .46em}
+.grid .pending small{font-size:max(11px,.58em)}
