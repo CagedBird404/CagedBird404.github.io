@@ -11,13 +11,15 @@ pinned: false
 
 ## 用途与思路
 
-把两个值组合在一起，支持字典序比较。
+一个点有横纵坐标，一条记录有键和值，都可以先拿 `pair` 装起来。`point{1, 2}` 里，`first` 是 `1`，`second` 是 `2`。两个整数对默认先比第一项，第一项相等再比第二项。
 
 ## 使用前提与[复杂度](/posts/acm-keywords/#complexity)
 
-默认先比较 first，相等再比较 second；从 map 转成 vector 后可按值排序。
+想让 `map` 里的记录按值从小到大输出，可以把它们复制到 `vector` 里再排。这里 `tie(a.second, a.first)` 把值放在前面比较，值一样再看键。
 
-**[复杂度](/posts/acm-keywords/#complexity)：** 访问 O(1)，排序 n 个 pair 为 O(n log n)。
+比如 `(1,9)` 和 `(2,3)`，按键排时 `1` 在前，按值排时 `3` 更小，所以打印完坐标 `1 2` 后，依次输出 `2 3`、`1 9`。原来的 `map` 顺序没变。
+
+对这里的整数对，读成员的[复杂度](/posts/acm-keywords/#complexity)是 `O(1)`。复制 `n` 条记录占 `O(n)` 额外空间，排序用时 `O(n log n)`。
 
 <!-- ACM_VALIDATION -->
 

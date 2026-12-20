@@ -11,13 +11,15 @@ pinned: false
 
 ## 用途与思路
 
-有序键值映射，也可用来统计词频。
+统计单词出现了几次，还得按单词的字典序输出，就把单词当键，次数当值。第一次执行 `++frequency["app"]` 时，`map` 会先把这个键对应的 `int` 初始化为 `0`，再加到 `1`。
 
 ## 使用前提与[复杂度](/posts/acm-keywords/#complexity)
 
-operator[] 对不存在的键会插入默认值；C++17 使用 find，contains 需要 C++20。
+两个 `app`、一个 `vcr`，所以先输出查到的次数 `2`，再依次输出 `app 2` 和 `vcr 1`。遍历顺序看键，次数多的未必排在前面。
 
-**[复杂度](/posts/acm-keywords/#complexity)：** 查找、插入、按键删除 O(log n)。
+只查不改时，写 `frequency["abc"]` 会多出一条 `abc 0`。C++17 可以用 `find`，找到后直接读 `it->second`。`at` 遇到缺失的键会抛异常。只判断是否存在，C++20 还能用 `contains`。
+
+查找、插入和按键删除的[复杂度](/posts/acm-keywords/#complexity)按比较次数算都是 `O(log n)`，`n` 是不同单词数。比较字符串时还得算上逐字符比较的时间。
 
 <!-- ACM_VALIDATION -->
 

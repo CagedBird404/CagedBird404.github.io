@@ -11,13 +11,15 @@ pinned: false
 
 ## 用途与思路
 
-栈遵循后进先出，用 top 查看栈顶。
+检查括号时，碰到一个右括号，就要找最近那个还没配对的左括号。把左括号依次压进 `stack`，最后放进去的正好在栈顶。
 
 ## 使用前提与[复杂度](/posts/acm-keywords/#complexity)
 
-pop 不返回元素；需要先 top 再 pop。用 empty() 判断栈是否为空。
+先压 `1.0`，再压 `1.4`，依次弹出时就会先看到 `1.4`，再看到 `1`。这里 `cout` 用默认格式输出，整数部分后面的 `.0` 省掉了。
 
-**[复杂度](/posts/acm-keywords/#complexity)：** push、pop、top 通常 O(1)。
+`top()` 只看栈顶，`pop()` 只删除，想把值留下来得在弹出前先拷贝。空栈不能做这两个操作，所以循环先判断 `!values.empty()`。
+
+默认用 `deque` 存元素，压栈、看栈顶和弹栈的[复杂度](/posts/acm-keywords/#complexity)都是 `O(1)`。把栈里的 `n` 个数全输出一遍要 `O(n)`。
 
 <!-- ACM_VALIDATION -->
 

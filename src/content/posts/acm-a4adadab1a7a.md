@@ -11,13 +11,15 @@ pinned: false
 
 ## 用途与思路
 
-[优先队列](/posts/acm-keywords/#heap)始终提供当前优先级最高的元素。
+要一边加数，一边取出当前最大的数，用[优先队列](/posts/acm-keywords/#heap)就不用每次重新排序。默认的 `priority_queue<int>` 是大顶堆，能直接看到堆顶，堆里其余位置不保证有序。
 
 ## 使用前提与[复杂度](/posts/acm-keywords/#complexity)
 
-堆不是完全排好序的数组，默认大顶堆；greater 对应小顶堆。
+`1、3、6、2、8` 入堆后，`top()` 读到 `8`。它恰好也是最后放进去的。要是再放个 `4`，堆顶照样是 `8`。示例里打印 `8` 后弹出它，这时再看堆顶就是 `6`。
 
-**[复杂度](/posts/acm-keywords/#complexity)：** top O(1)，push/pop O(log n)。
+`pop()` 只删除，不返回数值。取堆顶、弹出堆顶之前都要判空。下面的 `pque2` 用 `greater<int>` 建了小顶堆，还没放入元素。
+
+如果存的是 `pair<int,int>`，默认先比第一项，相等再比第二项。看堆顶的[复杂度](/posts/acm-keywords/#complexity)是 `O(1)`，入堆和出堆调整堆序需要 `O(log n)` 次比较。
 
 <!-- ACM_VALIDATION -->
 

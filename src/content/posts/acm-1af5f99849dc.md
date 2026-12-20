@@ -11,13 +11,17 @@ pinned: false
 
 ## 用途与思路
 
-双向链表在已知[迭代器](/posts/acm-keywords/#iterator)处进行插入删除。
+`list` 适合拿着[迭代器](/posts/acm-keywords/#iterator)在某个位置反复插删。已经知道位置，改几条指针就够了。要先找第几个元素，就得沿着链表走过去。
 
 ## 使用前提与[复杂度](/posts/acm-keywords/#complexity)
 
-erase 后该[迭代器](/posts/acm-keywords/#iterator)失效；unique 仅删除相邻重复值。不能把已失效的 it 传给 splice。
+两头补上 `0` 和 `4` 后，`it` 指向 `2`。在它前面插入 `99`，`it` 仍指向 `2`。所以接着 `erase(it)` 删的是 `2`，留下了 `99`。
 
-**[复杂度](/posts/acm-keywords/#complexity)：** 已知位置插删 O(1)，寻找位置 O(n)，排序 O(n log n)。
+删除会让原来的[迭代器](/posts/acm-keywords/#iterator)失效。用 `it = values.erase(it)` 接住下一个位置，正好指向 `3`。再用 `splice` 把 `extra` 整条接到 `3` 前面，`extra` 就空了。
+
+`unique()` 只合并相邻的相等元素。要把相同的数都放到一起，先调链表自己的 `sort()`。这组数没有重复，最后输出 `0 1 3 4 6 7 99`。
+
+按单次操作算[复杂度](/posts/acm-keywords/#complexity)，已知位置插删一个节点、整条链表拼接都是 `O(1)`，按位置查找和 `unique()` 最坏 `O(n)`，排序 `O(n log n)`。
 
 <!-- ACM_VALIDATION -->
 
